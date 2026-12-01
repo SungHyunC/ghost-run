@@ -1426,3 +1426,21 @@ The same six commands in a fresh clone of commit `dad96ee` on the same Mac, afte
 | **Total** | **567** | **4,839** | **11** |
 
 No test failed. This entry replaces Check A at `c46d919` as the reference full run.
+
+## The gate on our own work: three development days (task 19.2, 2026-11-25 to 2026-11-27)
+
+Every Kiro shell and write call in this repository went through the enabled gate from 2026-11-25 21:33 KST. All gated sessions in these three days were headless Kiro CLI runs (`kiro-cli chat --no-interactive --trust-all-tools`), driven by Claude Code. Days are KST. Counts come from `.ghost-run/stats.jsonl` (`summarizeStats`, plus the `passed` lines it does not total); the causes come from the graves in `.ghost-run/graveyard.jsonl`. Neither file is committed.
+
+| Day (KST) | Commands seen | Ghosted | Passed | Warned (asked) | Blocked | Safe-skipped | Trusted | Executed | Asked |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-25 (from 21:33) | 136 | 81 | 73 | 57 | 0 | 1 | 0 | 0 | 42% |
+| 2026-11-26 | 597 | 426 | 293 | 286 | 0 | 0 | 4 | 0 | 48% |
+| 2026-11-27 | 64 | 50 | 33 | 29 | 0 | 0 | 0 | 0 | 45% |
+| **Total** | **797** | **557** | **399** | **372** | **0** | **1** | **4** | **0** | **47%** |
+
+- **Human approvals: 0.** The headless CLI with `--trust-all-tools` answers an ask by itself (see "Headless runs" in the README), so all 372 asks were approved without a person. In the IDE or an interactive CLI session, each would have been a prompt.
+- **Blocked: 0.** No command from these sessions broke a ward.
+- **Trusted commands** (shipped on 2026-11-26) let 4 calls through without a rehearsal. Most checks did not have a trusted shape: Kiro CLI usually chained them with `;`, piped them into `grep` or `tail`, or wrapped them in a heredoc.
+- **What needed approval.** Of the 215 asks that left a grave, about 60 were read-only inspection chains (`grep`, `sed -n`, `cat`, `tail`, `ls`, `for` loops) joined with `;` or pipes, 60 were inline scripts and heredocs (`python3 - <<'EOF'`, `node -e`, `cat >`), and 56 were `corepack pnpm` checks (test, typecheck, lint, build, exec), which the box cannot rehearse faithfully: it has no `node_modules` and no network, and corepack's attempt to fetch pnpm is recorded as a network attempt. The rest were chained `git` commands (12), file writes judged by path (7), `npx` (4), `node` scripts (4), and a few others, including one deliberate `curl` to an outside host. By notice kind: `effect-outside` 127, `observed-event` 125, `unsupported-step` 16 (a grave can carry more than one).
+- **Necessary commands that needed approval:** the package checks above (`corepack pnpm … test`, `typecheck`, `lint`, `build`) and the inline edit scripts. No dependency install was run in these days.
+- **Not done before the freeze:** trusted shapes or a read-only classifier for inspection chains, which made up most of the remaining asks.
