@@ -823,3 +823,12 @@ The same judge prompt ran on a clean clone of `7880d23` with the v11 video and t
 - The video opens cold on the real Kiro block ("DROP TABLE users", 1,206 users gone in the copy) instead of a dim screenshot, keeps the seance page and the installer on screen 3 s longer, and ends with the run above. Length 2:55. Every frame was checked by OCR for personal data.
 - Uploaded as a new public video, https://youtu.be/mH8x6jzWuIQ (the earlier two stay up). The README, the quick start, Devpost (story, Kiro answer, disclosure, testing steps, video link, gallery images 1 and 4, thumbnail) point to it and to the run at `dad96ee`.
 - Kiro credits this round: 10.43 (9.58 for the fixes, 0.85 for the README numbers and link).
+
+## 2026-12-01 (Tue)
+
+### The gate on our own work: three days recorded, last tasks closed
+
+- Task 19.2 asked for approvals per development day over at least three days. The gate was on for every Kiro call in this repository from 2026-11-25 21:33 to 2026-11-27, all in headless Kiro CLI runs: 797 calls seen, 557 rehearsed, 372 asks (47%), 0 blocks, 4 calls let through as trusted commands. The headless CLI answered every ask itself, so no person approved anything; in the IDE each ask would have been a prompt. Details and causes are in `docs/measurements.md` ("The gate on our own work: three development days").
+- What the numbers say: trusted commands did not lower the ask rate (42%, 48%, 45% by day), because Kiro's CLI chains most checks with `;`, pipes them into `grep` or `tail`, or wraps them in heredocs, and only exact shapes are trusted. Read-only inspection chains, inline edit scripts and `corepack pnpm` checks caused most asks. Letting read-only chains through safely is the next step; it is not in this submission.
+- Kiro closed tasks 19, 19.2 and 20 (3.32 credits). For task 20 it re-ran the build, lint, the `kiro-hook` and `mcp` suites, typecheck and the possession scan, and took the full suite from Check A at `dad96ee`. The specs now have 937 of 939 checklist items checked; the two open ones are the optional `ghost-hand` tasks 21 and 21.1.
+- The README "Measured" line and the Devpost story and Kiro answer carry the three-day result and the new counts.
